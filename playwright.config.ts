@@ -12,6 +12,8 @@ import { defineConfig, devices } from '@playwright/test';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  // Завершить запуск с ошибкой через час, чтобы репортёры успели сформировать отчёт.
+  globalTimeout: 60 * 60 * 1000,
   testDir: './e2e',
   /* Run tests in files in parallel */
   fullyParallel: true,
