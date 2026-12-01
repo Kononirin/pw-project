@@ -4,6 +4,12 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+
+permissions:               # <--- ДОБАВИТЬ (права для публикации на GitHub Pages)
+  contents: write          # <--- ДОБАВИТЬ
+  pages: write             # <--- ДОБАВИТЬ
+  id-token: write          # <--- ДОБАВИТЬ
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -18,9 +24,17 @@ jobs:
       run: npx playwright install --with-deps
     - name: Run Playwright tests
       run: npx playwright test
+
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
+
+    - name: Deploy report to GitHub Pages   # <--- ДОБАВИТЬ (публикация отчёта)
+      uses: peaceiris/actions-gh-pages@v4   # <--- ДОБАВИТЬ
+      if: ${{ !cancelled() }}               # <--- ДОБАВИТЬ
+      with:                                 # <--- ДОБАВИТЬ
+        github_token: ${{ secrets.GITHUB_TOKEN }} # <--- ДОБАВИТЬ
+        publish_dir: ./playwright-report    # <--- ДОБАВИТЬ
