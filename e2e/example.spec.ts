@@ -16,7 +16,7 @@ test('get started link', async ({ page }) => {
   await page.getByRole('link', { name: 'Get started' }).click();
 
   // Ожидаем, что на странице есть заголовок с именем "Установка".
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Installation123' })).toBeVisible();
 });
 
 // test('example test', async ({ page }) => {
